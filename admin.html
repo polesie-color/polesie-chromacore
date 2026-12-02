@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель Лаборатории | ОАО «Полесье» (Пинск)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050811; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(13, 19, 38, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(16, 185, 129, 0.3); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="font-black text-lg text-emerald-400 font-mono">🔐 ADMIN // CHROMACORE ПИНСК</h1>
+            <a href="index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-cyan-300 hover:bg-slate-700 font-mono">← На Главную</a>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <!-- Экран Авторизации (Защита от несанкционированного доступа) -->
+        <div id="login-screen" class="max-w-md mx-auto glass rounded-2xl p-8 space-y-6 mt-10">
+            <div class="text-center space-y-2">
+                <div class="text-4xl">🛡️</div>
+                <h2 class="text-xl font-bold text-white">Доступ для Химиков-Технологов</h2>
+                <p class="text-xs text-slate-400">ОАО «Полесье», Красильный цех, г. Пинск</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">КЛЮЧ ДОСТУПА ЛАБОРАТОРИИ:</label>
+                    <input type="password" id="admin-pin" placeholder="Введите код..." required
+                        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none font-mono">
+                    <p class="text-[11px] text-slate-500 mt-1 font-mono">Стандартный код доступа: <b>Polesie2026</b></p>
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-2.5 rounded-lg text-sm transition">
+                    Войти в панель управления
+                </button>
+            </form>
+        </div>
+
+        <!-- Рабочая зона Админ-панели -->
+        <div id="admin-dashboard" class="hidden space-y-8">
+            <div class="flex justify-between items-center bg-emerald-950/40 border border-emerald-500/30 p-4 rounded-xl">
+                <div>
+                    <h2 class="font-bold text-emerald-300">Сессия активна: Главный Химик-Технолог</h2>
+                    <p class="text-xs text-slate-400">Все изменения мгновенно синхронизируются с главным дашбордом цеха.</p>
+                </div>
+                <button onclick="resetDefaultData()" class="text-xs bg-red-500/20 text-red-300 border border-red-500/40 px-3 py-1.5 rounded-lg hover:bg-red-500/30 font-mono">
+                    Сброс к эталону
+                </button>
+            </div>
+
+            <!-- Управление параметрами аппаратов -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-white font-mono">⚙️ Корректировка телеметрии аппаратов</h3>
+                <div id="admin-machines-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Генерируется из app.js -->
+                </div>
+            </div>
+
+            <!-- Добавление лабораторного анализа -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-cyan-300 font-mono">🧪 Внести новый протокол анализа в журнал</h3>
+                <form onsubmit="addNewLabLog(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs text-slate-400 font-mono">Аппарат:</label>
+                        <select id="log-machine" class="w-full mt-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                            <option value="Thies T858">Thies T858</option>
+                            <option value="Thies T737 XL">Thies T737 XL</option>
+                            <option value="LORIS BELLINI-Leonardo 680-Mac 1-IN11820">LORIS BELLINI-Leonardo 680-Mac 1-IN11820</option>
+                            <option value="OBEM SpA (Biella, Italy)">OBEM SpA (Biella, Italy)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400 font-mono">Партия пряжи / Артикул и pH:</label>
+                        <input type="text" id="log-batch" placeholder="Напр.: ПАН №482, pH 4.65, ΔE=0.21" required
+                            class="w-full mt-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="text-xs text-slate-400 font-mono">Заключение химлаборатории:</label>
+                        <input type="text" id="log-note" placeholder="Напр.: Выбираемость красителя 99.1%. Допуск к разгрузке разрешен." required
+                            class="w-full mt-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="submit" class="bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-6 py-2.5 rounded-lg text-sm transition">
+                            + Опубликовать протокол в цех
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

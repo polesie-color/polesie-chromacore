@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парк Оборудования | Химлаборатория ОАО «Полесье» (Пинск)</title>
+    <meta name="description" content="Лабораторные карты крашения для аппаратов Thies T858, Thies T737 XL, LORIS BELLINI-Leonardo 680-Mac 1-IN11820 и OBEM SpA (Biella, Italy) в ОАО Полесье, г. Пинск.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050811; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(13, 19, 38, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(6, 182, 212, 0.25); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="glass sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-emerald-600 flex items-center justify-center font-mono font-bold text-black text-xl">Cr</div>
+                <div>
+                    <h1 class="font-black text-lg text-cyan-400">POLESIE CHROMACORE</h1>
+                    <p class="text-xs text-slate-400">Технологические карты аппаратов • г. Пинск</p>
+                </div>
+            </div>
+            <nav class="flex space-x-2 sm:space-x-4 text-sm font-medium">
+                <a href="index.html" class="px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-300">Дашборд</a>
+                <a href="equipment.html" class="px-3 py-2 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Аппараты и Рецептуры</a>
+                <a href="admin.html" class="px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">🔐 Админ-панель</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+        <div>
+            <h2 class="text-3xl font-black text-white">Регламент химического контроля оборудования</h2>
+            <p class="text-slate-400 text-sm mt-1">ОАО «Полесье», Красильный цех, г. Пинск, Брестская область, Беларусь • Стандарт от 28.11.2026</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- 1. Thies T858 -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-start">
+                    <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">ГЕРМАНИЯ • HT-КРАШЕНИЕ</span>
+                    <span class="font-mono text-xs text-emerald-400">КОНТРОЛЬ: ΔE ≤ 0.35</span>
+                </div>
+                <h3 class="text-2xl font-black text-white">Thies T858</h3>
+                <p class="text-sm text-slate-300">Высокотемпературный красильный аппарат с прецизионным контролем циркуляции красильного раствора и автоматическим дозированием химикатов.</p>
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 font-mono text-xs space-y-1.5 text-slate-300">
+                    <div>• <b>Рабочий модуль ванны:</b> 1:6 – 1:8</div>
+                    <div>• <b>Температурный градиент:</b> до 135°C (ПАН, ПЭ, смесовые)</div>
+                    <div>• <b>Лабораторный контроль:</b> pH буферной системы (4.5–5.2), остаточная перекись, контроль жесткости воды (&lt; 0.1 мг-экв/л).</div>
+                </div>
+            </div>
+
+            <!-- 2. Thies T737 XL -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-start">
+                    <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">ГЕРМАНИЯ • КРУПНЫЕ ПАРТИИ</span>
+                    <span class="font-mono text-xs text-emerald-400">КОНТРОЛЬ: СИНХРОННЫЙ</span>
+                </div>
+                <h3 class="text-2xl font-black text-white">Thies T737 XL</h3>
+                <p class="text-sm text-slate-300">Высокоемкостной аппарат для крашения крупных партий пряжи в бобинах с повышенной воспроизводимостью оттенка по радиусу паковки.</p>
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 font-mono text-xs space-y-1.5 text-slate-300">
+                    <div>• <b>Рабочий профиль:</b> Увеличенный объем загрузки (XL-контур)</div>
+                    <div>• <b>Химический фокус:</b> Контроль миграционной способности выравнивателей и диспергаторов.</div>
+                    <div>• <b>Спектрофотометрия:</b> Отбор проб с внутреннего, среднего и внешнего слоев бобины.</div>
+                </div>
+            </div>
+
+            <!-- 3. LORIS BELLINI -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-start">
+                    <span class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 font-mono text-xs font-bold">ИТАЛИЯ • РОБОТИЗИРОВАННЫЙ</span>
+                    <span class="font-mono text-xs text-emerald-400">ID: IN11820</span>
+                </div>
+                <h3 class="text-2xl font-black text-white">LORIS BELLINI — Leonardo 680 — Mac 1 — IN11820</h3>
+                <p class="text-sm text-slate-300">Интеллектуальный вертикальный красильный комплекс серии Leonardo с гидродинамической системой распределения потока.</p>
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 font-mono text-xs space-y-1.5 text-slate-300">
+                    <div>• <b>Идентификатор узла:</b> Leonardo 680 - Mac 1 - IN11820</div>
+                    <div>• <b>Рецептурный профиль:</b> Высокоскоростное истощение красильной ванны (&gt;98% выбираемости).</div>
+                    <div>• <b>Лабораторный мониторинг:</b> Кривая дозирования щелочи/кислоты, редокс-потенциал, тест на устойчивость к трению (ISO 105-X12).</div>
+                </div>
+            </div>
+
+            <!-- 4. OBEM SpA -->
+            <div class="glass rounded-2xl p-6 space-y-4">
+                <div class="flex justify-between items-start">
+                    <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">BIELLA, ITALY • ГОРИЗОНТАЛЬНЫЙ</span>
+                    <span class="font-mono text-xs text-cyan-300">Via alla Brignana 21</span>
+                </div>
+                <h3 class="text-2xl font-black text-white">OBEM SpA (Biella, Italy)</h3>
+                <p class="text-sm text-slate-300">Многотрубный/горизонтальный аппарат крашения и фиксации производства OBEM SpA (Via alla Brignana 21, Biella, Italy) с минимальным гидромодулем.</p>
+                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 font-mono text-xs space-y-1.5 text-slate-300">
+                    <div>• <b>Производитель:</b> OBEM SpA, Via alla Brignana 21, Biella, Italy</div>
+                    <div>• <b>Преимущество:</b> Ультранизкий модуль ванны и равномерная пенетрация волокна.</div>
+                    <div>• <b>Лабораторный контроль:</b> Тестирование электропроводности раствора, контроль антистатической и мягчительной заключительной обработки.</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-900 bg-black/60 py-6 px-4 text-center text-xs text-slate-500 font-mono">
+        © 2026 ОАО «Полесье» • г. Пинск, Брестская область, Беларусь • Внутренний портал химлаборатории
+    </footer>
+</body>
+</html>

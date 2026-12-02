@@ -1,0 +1,10 @@
+{
+  "name": "Polesie ChromaCore AI — Химлаборатория ОАО Полесье",
+  "short_name": "ChromaCore",
+  "description": "Интеллектуальная система химлаборатории красильного цеха ОАО Полесье, г. Пинск",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait-primary"
+}
